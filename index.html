@@ -107,24 +107,25 @@ svg.spark{width:100%;height:70px;display:block}
 
 <script>
 /* ========== 基础数据 ========== */
-var PLATS=["涨乐财富通","华宝","盈利宝","天天基金","微众","其他"];
+var PLATS=["涨乐财富通","华宝","盈利宝","天天基金","微众","银行卡","其他"];
 var SEED = [
- {n:"顺丰控股",c:"002352",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"交运物流",qty:500,cu:65.575,p:31.43,src:"sz002352",tg:"重点处置"},
- {n:"中远海控",c:"601919",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"航运周期",qty:700,cu:9.212,p:16.50,src:"sh601919",tg:"部分止盈"},
- {n:"招商银行",c:"600036",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"银行",qty:200,cu:40.575,p:42.24,src:"sh600036",tg:"保留"},
- {n:"南方传媒",c:"601900",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"传媒",qty:400,cu:2.265,p:13.07,src:"sh601900",tg:"部分止盈"},
- {n:"中信证券",c:"600030",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"券商金融",qty:200,cu:9.224,p:25.70,src:"sh600030",tg:"部分止盈"},
- {n:"芯片ETF国泰",c:"512760",cat:"权益",ty:"场内ETF",acc:"涨乐财富通",th:"半导体",qty:1000,cu:0.693,p:0.879,src:"sh512760",tg:"清理碎仓"},
+ {n:"银行卡活期",c:"待补",cat:"现金",ty:"现金",acc:"银行卡",th:"现金",mv:26067.90,ct:26067.90,rsv:26067.90,src:"",tg:"生活备用金"},
+ {n:"顺丰控股",c:"002352",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"交运物流",qty:500,cu:65.575,p:33.07,src:"sz002352",tg:"重点处置"},
+ {n:"中远海控",c:"601919",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"航运周期",qty:700,cu:9.212,p:17.97,src:"sh601919",tg:"部分止盈"},
+ {n:"招商银行",c:"600036",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"银行",qty:200,cu:40.575,p:43.18,src:"sh600036",tg:"保留"},
+ {n:"南方传媒",c:"601900",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"传媒",qty:400,cu:2.265,p:15.30,src:"sh601900",tg:"部分止盈"},
+ {n:"中信证券",c:"600030",cat:"权益",ty:"股票",acc:"涨乐财富通",th:"券商金融",qty:200,cu:9.224,p:25.56,src:"sh600030",tg:"部分止盈"},
+ {n:"芯片ETF国泰",c:"512760",cat:"权益",ty:"场内ETF",acc:"涨乐财富通",th:"半导体",qty:1000,cu:0.693,p:0.793,src:"sh512760",tg:"清理碎仓"},
  {n:"消费ETF汇添富",c:"159928",cat:"权益",ty:"场内ETF",acc:"涨乐财富通",th:"消费",qty:500,cu:1.123,p:0.688,src:"sz159928",tg:"清理碎仓"},
  {n:"隆基绿能",c:"601012",cat:"权益",ty:"股票",acc:"华宝",th:"光伏",qty:380,cu:50.272,p:10.83,src:"sh601012",tg:"重点处置"},
  {n:"交通银行",c:"601328",cat:"权益",ty:"股票",acc:"华宝",th:"银行",qty:200,cu:6.457,p:8.17,src:"sh601328",tg:"保留"},
  {n:"国泰转债",c:"127040",cat:"可转债",ty:"可转债",acc:"华宝",th:"可转债",qty:240,cu:147.424,p:115.00,src:"sz127040",tg:"降集中"},
- {n:"易方达中证海外联接人民币A",c:"006327",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"海外中概",shares:4335.51,p:0.7388,navDate:"2026-10-29",mv:3203.07,ct:7000,src:"f",tg:"深亏观察"},
- {n:"汇添富价值精选混合",c:"519069",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"全市场价值",shares:477.46,p:3.0010,navDate:"2026-10-30",mv:1432.86,ct:2000,src:"f",tg:"保留"},
- {n:"易方达蓝筹精选混合",c:"005827",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"全市场蓝筹",shares:980.26,p:1.3725,navDate:"2026-10-30",mv:1345.40,ct:3000,src:"f",tg:"清理碎仓"},
- {n:"工银金融地产混合A",c:"000251",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"金融地产",shares:364.82,p:2.4460,navDate:"2026-10-30",mv:892.35,ct:1000,src:"f",tg:"清理碎仓"},
- {n:"交银中证海外互联网LOF A",c:"164906",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"海外中概",shares:995.10,p:0.8068,navDate:"2026-10-29",mv:802.84,ct:2000,src:"f",tg:"清理碎仓"},
- {n:"永动机股票型（投顾组合）",c:"待补",cat:"权益",ty:"投顾组合",acc:"盈利宝",th:"全市场(投顾)",mv:21966.89,ct:25000,src:"",tg:"保留"},
+ {n:"易方达中证海外联接人民币A",c:"006327",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"海外中概",shares:4335.51,p:0.7388,navDate:"2026-10-29",mv:3203.07,ct:3235.56,invested:7000,basis:"app",src:"f",tg:"深亏观察"},
+ {n:"汇添富价值精选混合",c:"519069",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"全市场价值",shares:477.46,p:3.0010,navDate:"2026-10-30",mv:1432.86,ct:1227.55,invested:2000,basis:"app",src:"f",tg:"保留"},
+ {n:"易方达蓝筹精选混合",c:"005827",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"全市场蓝筹",shares:980.26,p:1.3725,navDate:"2026-10-30",mv:1345.40,ct:2028.06,invested:3000,basis:"app",src:"f",tg:"清理碎仓"},
+ {n:"工银金融地产混合A",c:"000251",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"金融地产",shares:364.82,p:2.4460,navDate:"2026-10-30",mv:892.35,ct:871.92,invested:1000,basis:"app",src:"f",tg:"清理碎仓"},
+ {n:"交银中证海外互联网LOF A",c:"164906",cat:"权益",ty:"场外基金",acc:"盈利宝",th:"海外中概",shares:995.10,p:0.8068,navDate:"2026-10-29",mv:802.84,ct:903.75,invested:2000,basis:"app",src:"f",tg:"清理碎仓"},
+ {n:"永动机股票型（投顾组合）",c:"待补",cat:"权益",ty:"投顾组合",acc:"盈利宝",th:"全市场(投顾)",mv:21966.89,ct:17983.21,invested:25000,basis:"app",src:"",tg:"保留"},
  {n:"创金合信资源股票发起式C",c:"003625",cat:"权益",ty:"场外基金",acc:"天天基金",th:"资源周期",shares:6911.27,p:3.0598,navDate:"2026-10-30",mv:21147.1,ct:15000,src:"f",tg:"部分止盈"},
  {n:"前海开源公用事业股票",c:"005669",cat:"权益",ty:"场外基金",acc:"天天基金",th:"公用事业",shares:6307.06,p:2.8548,navDate:"2026-10-30",mv:18005.4,ct:20000,src:"f",tg:"保留观察"},
  {n:"工银新材料新能源股票",c:"001158",cat:"权益",ty:"场外基金",acc:"天天基金",th:"新能源",shares:10410.28,p:1.618,navDate:"2026-10-30",mv:16843.83,ct:15000,src:"f",tg:"保留"},
@@ -134,13 +135,13 @@ var SEED = [
  {n:"创金合信新能源汽车股票A",c:"005927",cat:"权益",ty:"场外基金",acc:"天天基金",th:"新能源",shares:5830.76,p:1.6489,navDate:"2026-10-30",mv:9614.34,ct:20000,src:"f",tg:"出清候选"},
  {n:"金鹰医疗健康产业A",c:"004040",cat:"权益",ty:"场外基金",acc:"天天基金",th:"医药",shares:8588.08,p:0.8965,navDate:"2026-10-30",mv:7699.21,ct:15675.33,src:"f",tg:"出清候选"},
  {n:"创金合信消费主题股票A",c:"003190",cat:"权益",ty:"场外基金",acc:"天天基金",th:"消费",shares:2683.49,p:1.453,navDate:"2026-10-30",mv:3899.11,ct:7000,src:"f",tg:"出清候选"},
- {n:"宁银理财·沁宁固国红利日开1号",c:"待补",cat:"固收",ty:"银行理财",acc:"微众",th:"固收理财",mv:101335.80,ct:100000,src:"",tg:"分散"},
+ {n:"宁银理财·沁宁固国红利日开1号",c:"待补",cat:"固收",ty:"银行理财",acc:"微众",th:"固收理财",mv:101335.80,ct:100000,rsv:49544.34,src:"",tg:"分散"},
  {n:"民生理财·竹周周盈7天持有期29号E",c:"待补",cat:"固收",ty:"银行理财",acc:"微众",th:"固收理财",mv:54054.20,ct:53720.41,src:"",tg:"保留"}
 ];
 var KEY="pfledger.v1";
 var S=null, TAB="overview", FILTER="全部", Q="", EXPAND={}, GMODE="ty", SORT30=false;
-var TYORDER=["股票","场内ETF","可转债","场外基金","投顾组合","银行理财"];
-var TYNAME={"场内ETF":"ETF（场内）","场外基金":"基金（场外）","投顾组合":"基金（投顾）","银行理财":"银行理财"};
+var TYORDER=["股票","场内ETF","可转债","场外基金","投顾组合","银行理财","现金"];
+var TYNAME={"场内ETF":"ETF（场内）","场外基金":"基金（场外）","投顾组合":"基金（投顾）","银行理财":"银行理财","现金":"现金"};
 
 /* ========== 工具 ========== */
 function money(v){var s=(Math.abs(v)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");return (v<0?"-":"")+s;}
@@ -155,10 +156,11 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 /* ========== 存储 ========== */
 function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){S=JSON.parse(raw);}}catch(e){}
-  var DEF={eq:.55,cb:.05,fx:.40,tp:.30,sl:-.25,small:5000,maxPos:.08,auto:1};
-  if(!S)S={v:1,dv:2,holdings:JSON.parse(JSON.stringify(SEED)),snaps:[],set:DEF,last:""};
+  var DEF={eq:.55,cb:.05,fx:.40,tp:.30,sl:-.25,small:5000,maxPos:.08,auto:1,redline:1};
+  if(!S)S={v:1,dv:4,holdings:JSON.parse(JSON.stringify(SEED)),snaps:[],set:DEF,last:""};
   if(!S.holdings||!S.holdings.length)S.holdings=JSON.parse(JSON.stringify(SEED));
   if(!S.set)S.set=DEF;
+  if(S.set.redline==null)S.set.redline=1;
   if(!S.snaps)S.snaps=[];
   if(!S.hist)S.hist={};
   S.holdings.forEach(function(h,i){if(!h.id)h.id="h"+i;});
@@ -176,6 +178,24 @@ function load(){
     });
     S.dv=3;save();
   }
+  migrate4();
+}
+/* dv=4：补记银行卡现金、统一盈利宝成本口径、标记已隔离资金 */
+function migrate4(){
+  if(S.dv===4)return;
+  var M4={};SEED.forEach(function(s){M4[s.n]=s;});
+  if(!S.holdings.some(function(h){return h.n==="银行卡活期";})){
+    var cash=JSON.parse(JSON.stringify(M4["银行卡活期"]));
+    cash.id="h"+Date.now();S.holdings.unshift(cash);
+  }
+  S.holdings.forEach(function(h){
+    var d=M4[h.n];if(!d)return;
+    h.cat=d.cat;h.ty=d.ty;h.th=d.th;h.acc=d.acc;
+    if(d.basis){h.basis=d.basis;h.invested=d.invested;h.ct=d.ct;}
+    if(d.rsv!=null)h.rsv=d.rsv;
+  });
+  if(S.set.redline==null)S.set.redline=1;
+  S.dv=4;save();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){alert("保存失败：存储空间不足");}}
 function snap(){
@@ -187,7 +207,7 @@ function snap(){
 
 /* ========== 计算 ========== */
 function calc(){
-  var h=S.holdings,total=0,cost=0,day=0,byCat={},byAcc={},byAccPL={},byAccN={},byTh={},byTy={},byTyPL={},byTyN={};
+  var h=S.holdings,total=0,cost=0,day=0,reserve=0,byCat={},byInv={},byAcc={},byAccPL={},byAccN={},byTh={},byThIv={},byTy={},byTyPL={},byTyN={};
   h.forEach(function(x){
     var mv,ct;
     if(x.qty!=null&&x.qty!==""&&x.p!=null){mv=x.qty*x.p;ct=(x.cu!=null?x.qty*x.cu:(x.ct||0));}
@@ -195,16 +215,24 @@ function calc(){
     if(x.prev!=null&&x.p!=null&&x.qty!=null){day+=(x.p-x.prev)*x.qty;}
     else{day+=(x.day||0);}
     x._mv=mv;x._ct=ct;x._pl=mv-ct;
+    var rsv=Math.min(mv,Math.max(0,x.rsv||0));
+    x._iv=mv-rsv;reserve+=rsv;
     total+=mv;cost+=ct;
     byCat[x.cat]=(byCat[x.cat]||0)+mv;
+    byInv[x.cat]=(byInv[x.cat]||0)+x._iv;
     byAcc[x.acc]=(byAcc[x.acc]||0)+mv;
     byAccPL[x.acc]=(byAccPL[x.acc]||0)+x._pl;
     byAccN[x.acc]=(byAccN[x.acc]||0)+1;
     byTh[x.th]=(byTh[x.th]||{mv:0,n:0});byTh[x.th].mv+=mv;byTh[x.th].n++;
+    byThIv[x.th]=(byThIv[x.th]||0)+x._iv;
     byTy[x.ty]=(byTy[x.ty]||0)+mv;byTyPL[x.ty]=(byTyPL[x.ty]||0)+x._pl;byTyN[x.ty]=(byTyN[x.ty]||0)+1;
   });
-  return {total:total,cost:cost,pl:total-cost,day:day,byCat:byCat,byAcc:byAcc,byAccPL:byAccPL,byAccN:byAccN,byTh:byTh,byTy:byTy,byTyPL:byTyPL,byTyN:byTyN};
+  var inv=total-reserve;
+  return {total:total,cost:cost,pl:total-cost,day:day,reserve:reserve,inv:inv,
+    byCat:byCat,byInv:byInv,byAcc:byAcc,byAccPL:byAccPL,byAccN:byAccN,byTh:byTh,byThIv:byThIv,
+    byTy:byTy,byTyPL:byTyPL,byTyN:byTyN};
 }
+function denom(t){return t.inv>0?t.inv:t.total;}
 /* 按平台汇总，市值从大到小 */
 function accList(t){
   return Object.keys(t.byAcc).map(function(k){
@@ -350,33 +378,35 @@ function tyGroup(x){
 }
 var SGGROUP=["大类配置","股票","ETF","可转债","基金","理财","行业重叠","其他"];
 function signals(){
-  var t=calc(),out=[],st=S.set;
+  var t=calc(),out=[],st=S.set,base=denom(t),red=!!st.redline;
   var catTarget={"权益":st.eq,"可转债":st.cb,"固收":st.fx};
   Object.keys(catTarget).forEach(function(k){
-    var cur=(t.byCat[k]||0)/t.total,diff=catTarget[k]-cur;
+    var cur=(t.byInv[k]||0)/base,diff=catTarget[k]-cur;
     if(Math.abs(diff)>=0.05){
       out.push({ty:diff>0?"buy":"sell",lv:1,cat:"大类配置",nm:k+"类资产"+(diff>0?"低配":"超配"),
-        why:"当前 "+pct(cur,1)+"，目标 "+pct(catTarget[k],1)+"，偏离 "+pct(diff,1),
-        amt:Math.abs(diff)*t.total,act:(diff>0?"补仓至目标":"减仓至目标")});
+        why:"投资口径 "+pct(cur,1)+"，目标 "+pct(catTarget[k],1)+"，偏离 "+pct(Math.abs(diff),1),
+        amt:Math.abs(diff)*base,act:(red?"记录，季度校准再议":(diff>0?"补仓至目标":"减仓至目标"))});
     }
   });
   var hasBroad=S.holdings.some(function(x){return x.th&&x.th.indexOf("宽基")>=0;});
-  if(!hasBroad)out.push({ty:"buy",lv:2,cat:"大类配置",nm:"缺少宽基核心底仓",why:"27 只标的里没有一只纯宽基指数，组合进攻全靠行业主题基金",amt:t.total*0.10,act:"先建沪深300/中证A500 底仓"});
+  if(!hasBroad)out.push({ty:"buy",lv:2,cat:"大类配置",nm:"缺少宽基核心底仓",why:"28 只标的里没有一只纯宽基指数，组合进攻全靠行业主题基金",amt:base*0.10,act:red?"记录，季度校准再议":"先建沪深300/中证A500 底仓"});
   S.holdings.forEach(function(x){
-    var share=x._mv/t.total,r=x._ct>0?x._pl/x._ct:0,mv=x._mv,g=tyGroup(x);
+    var share=x._iv/base,r=x._ct>0?x._pl/x._ct:0,mv=x._iv,g=tyGroup(x);
+    if(x.cat==="现金")return;
     if(x.cat==="固收"){
-      if(share>0.15)out.push({ty:"sell",lv:1,cat:g,nm:x.n,why:"单只理财占 "+pct(share,1)+"，超过 15% 上限，需分散",amt:mv-0.15*t.total,act:"转出分散到 2-3 家"});
+      if(share>0.15)out.push({ty:"sell",lv:1,cat:g,nm:x.n,why:"可投资部分占 "+pct(share,1)+"，超过 15% 上限（已剔除生活备用金）",amt:mv-0.15*base,act:red?"记录，季度校准再议":"转出分散到 2-3 家"});
       return;
     }
-    if(mv<st.small&&share<0.01)out.push({ty:"sell",lv:3,cat:g,nm:x.n,why:"碎仓 "+money(mv)+"，占 "+pct(share,2)+"，管理成本高于收益",amt:mv,act:"清仓归拢"});
-    if(r>=st.tp)out.push({ty:"sell",lv:2,cat:g,nm:x.n,why:"收益率 "+pct(r,1)+"，触及止盈线 "+pct(st.tp,0),amt:mv/3,act:"止盈 1/3"});
-    if(r<=st.sl&&(x.tg.indexOf("出清")>=0||x.tg.indexOf("重点")>=0||x.tg.indexOf("深亏")>=0))
+    if(x._mv<st.small&&share<0.01)out.push({ty:"sell",lv:3,cat:g,nm:x.n,why:"碎仓 "+money(x._mv)+"，占 "+pct(share,2)+"，管理成本高于收益",amt:x._mv,act:red?"记录，季度校准再议":"清仓归拢"});
+    if(!red&&r>=st.tp)out.push({ty:"sell",lv:2,cat:g,nm:x.n,why:"收益率 "+pct(r,1)+"，触及止盈线 "+pct(st.tp,0),amt:mv/3,act:"止盈 1/3"});
+    if(!red&&r<=st.sl&&(x.tg.indexOf("出清")>=0||x.tg.indexOf("重点")>=0||x.tg.indexOf("深亏")>=0))
       out.push({ty:"sell",lv:1,cat:g,nm:x.n,why:"收益率 "+pct(r,1)+"，触及止损线 "+pct(st.sl,0)+"，标签："+x.tg,amt:mv,act:"赎回或止损"});
-    if(share>st.maxPos)out.push({ty:"sell",lv:2,cat:g,nm:x.n,why:"单仓占 "+pct(share,1)+"，超过 "+pct(st.maxPos,0)+" 上限",amt:mv-st.maxPos*t.total,act:"减至上限"});
+    if(share>st.maxPos)out.push({ty:"sell",lv:2,cat:g,nm:x.n,why:"可投资部分占 "+pct(share,1)+"，超过 "+pct(st.maxPos,0)+" 上限",amt:mv-st.maxPos*base,act:red?"记录，季度校准再议":"减至上限"});
   });
   Object.keys(t.byTh).forEach(function(k){
-    var o=t.byTh[k];if(o.n>=3&&o.mv/t.total>=0.08&&k!=="固收理财")
-      out.push({ty:"sell",lv:2,cat:"行业重叠",nm:"行业重叠："+k,why:o.n+" 只标的合计 "+money(o.mv)+"，占 "+pct(o.mv/t.total,1)+"，重仓股大概率重复",amt:o.mv*0.4,act:"保留 1-2 只，其余赎回"});
+    var o=t.byTh[k],oiv=t.byThIv[k]||0;
+    if(o.n>=3&&oiv/base>=0.08&&k!=="固收理财"&&k!=="现金")
+      out.push({ty:"sell",lv:2,cat:"行业重叠",nm:"行业重叠："+k,why:o.n+" 只标的合计 "+money(oiv)+"，占投资口径 "+pct(oiv/base,1)+"，重仓股大概率重复",amt:oiv*0.4,act:red?"记录，季度校准再议":"保留 1-2 只，其余赎回"});
   });
   var order={sell:0,buy:1};
   out.sort(function(a,b){
@@ -405,17 +435,27 @@ function spark(){
 function viewOverview(){
   var t=calc(),sg=signals();
   var sells=sg.filter(function(x){return x.ty==="sell";}),buys=sg.filter(function(x){return x.ty==="buy";});
-  var eq=(t.byCat["权益"]||0)/t.total,cb=(t.byCat["可转债"]||0)/t.total,fx=(t.byCat["固收"]||0)/t.total;
-  var h='<div class="card"><div class="small muted">总资产市值</div><div class="big">¥'+money(t.total)+'</div>'+
+  var base=denom(t);
+  var eq=(t.byInv["权益"]||0)/base,cb=(t.byInv["可转债"]||0)/base,fx=(t.byInv["固收"]||0)/base;
+  var h='<div class="card"><div class="small muted">总资产市值（含银行卡现金）</div><div class="big">¥'+money(t.total)+'</div>'+
     '<div class="flex" style="margin-top:6px"><span class="small '+cls(t.pl)+'">浮亏/盈 '+signed(t.pl)+'（'+pct(t.pl/t.cost)+'）</span></div>'+
-    '<div class="tiny muted" style="margin-top:4px">总成本 ¥'+money(t.cost)+' · 今日估算 '+signed(t.day)+'</div></div>';
+    '<div class="tiny muted" style="margin-top:4px">总成本 ¥'+money(t.cost)+' · 今日估算 '+signed(t.day)+'</div>'+
+    '<div style="margin-top:10px;border-top:1px solid #F0F2F5;padding-top:10px"><div class="spread"><span class="small muted">投资口径（长期钱）</span><b>¥'+money(t.inv)+'</b></div>'+
+    '<div class="tiny muted" style="margin-top:4px">已隔离生活备用金 ¥'+money(t.reserve)+'，全部占比与阈值以投资口径为分母</div></div></div>';
   h+='<div class="grid3">'+
     '<div class="kpi"><div class="k">权益类</div><div class="v">'+pct(eq,1)+'</div></div>'+
     '<div class="kpi"><div class="k">可转债</div><div class="v">'+pct(cb,1)+'</div></div>'+
     '<div class="kpi"><div class="k">固收类</div><div class="v">'+pct(fx,1)+'</div></div></div>';
+  var rs=S.holdings.filter(function(x){return (x.rsv||0)>0;});
+  h+='<div class="card"><div class="spread"><b>资金分桶</b><span class="tiny muted">生活备用金不参与投资统计</span></div>'+
+    '<div class="spread" style="margin-top:10px"><span class="small">总资产</span><b>¥'+money(t.total)+'</b></div>'+
+    '<div class="spread" style="margin-top:6px"><span class="small muted">减 ① 12个月支出 + ② 缓冲</span><span class="small down">−¥'+money(t.reserve)+'</span></div>'+
+    '<div class="spread" style="margin-top:6px"><span class="small">= 投资口径（长期钱）</span><b>¥'+money(t.inv)+'</b></div>'+
+    '<div class="tiny muted" style="margin-top:8px">备用金划在：'+rs.map(function(x){return esc(x.n)+' ¥'+money(Math.min(x._mv,x.rsv||0));}).join(' · ')+'</div></div>';
   h+='<div class="card"><div class="spread"><b>大类结构</b><span class="tiny muted">目标 '+pct(S.set.eq,0)+'/'+pct(S.set.cb,0)+'/'+pct(S.set.fx,0)+'</span></div>'+
     '<div class="bar" style="margin-top:10px"><i style="width:'+(eq*100)+'%;background:#185FA5"></i><i style="width:'+(cb*100)+'%;background:#BA7517"></i><i style="width:'+(fx*100)+'%;background:#0F6E56"></i></div>'+
-    '<div class="legend"><span><i class="dot" style="background:#185FA5"></i>权益 '+money(t.byCat["权益"]||0)+'</span><span><i class="dot" style="background:#BA7517"></i>转债 '+money(t.byCat["可转债"]||0)+'</span><span><i class="dot" style="background:#0F6E56"></i>固收 '+money(t.byCat["固收"]||0)+'</span></div></div>';
+    '<div class="legend"><span><i class="dot" style="background:#185FA5"></i>权益 '+money(t.byInv["权益"]||0)+'</span><span><i class="dot" style="background:#BA7517"></i>转债 '+money(t.byInv["可转债"]||0)+'</span><span><i class="dot" style="background:#0F6E56"></i>固收 '+money(t.byInv["固收"]||0)+'</span></div>'+
+    '<div class="tiny muted" style="margin-top:6px">已剔除生活备用金 ¥'+money(t.reserve)+'，占比以投资口径 ¥'+money(t.inv)+' 为分母</div></div>';
   var al=accList(t);
   h+='<div class="card"><div class="spread"><b>按平台分布</b><span class="tiny muted">'+al.length+' 个渠道 · 点一行看明细</span></div>';
   al.forEach(function(a){
@@ -428,8 +468,11 @@ function viewOverview(){
   });
   h+='</div>';
   h+='<div class="card"><div class="spread"><b>资产走势</b><span class="tiny muted">近 '+S.snaps.length+' 天</span></div>'+spark()+'<div class="tiny muted" style="margin-top:4px">每天首次打开或点刷新时自动记录一次快照</div></div>';
-  h+='<div class="banner"><b>今日提醒</b>：'+sells.length+' 条卖出信号、'+buys.length+' 条买入信号。'+(sells.length?"最紧急："+esc(sells[0].nm)+"（"+esc(sells[0].act)+"）":"")+'</div>';
-  h+='<div class="card"><div class="spread"><b>待办 Top5</b><button class="btn sm gray" onclick="go(\'signal\')">全部</button></div>';
+  var red=!!S.set.redline;
+  h+='<div class="banner'+(red?' ok':'')+'"><b>'+(red?'今日结构记录':'今日提醒')+'</b>：'+
+    (red?'共 '+sg.length+' 条结构类记录（卖方向 '+sells.length+' / 买方向 '+buys.length+'），红线期内只记录不动作。'
+        :sells.length+' 条卖出信号、'+buys.length+' 条买入信号。'+(sells.length?'最紧急：'+esc(sells[0].nm):''))+'</div>';
+  h+='<div class="card"><div class="spread"><b>'+(red?'结构记录 Top5':'待办 Top5')+'</b><button class="btn sm gray" onclick="go(\'signal\')">全部</button></div>';
   sg.slice(0,5).forEach(function(x){
     h+='<div class="item"><div><div class="nm">'+esc(x.nm)+' <span class="tag '+(x.ty==="sell"?"sell":"buy")+'">'+(x.ty==="sell"?"卖":"买")+'</span></div><div class="tiny muted">'+esc(x.why)+'</div></div><div style="text-align:right"><div class="small">¥'+money(x.amt)+'</div><div class="tiny muted">'+esc(x.act)+'</div></div></div>';
   });
@@ -439,7 +482,7 @@ function viewOverview(){
 function viewHold(){
   var t=calc();
   S.holdings.forEach(function(x){x._p30=perf30(x);});
-  var cats=["全部","权益","可转债","固收"],al=accList(t),tl=tyList(t);
+  var cats=["全部","权益","可转债","固收","现金"],al=accList(t),tl=tyList(t),base=denom(t);
   var cached=S.hist?Object.keys(S.hist).length:0;
   var h='<div class="card"><input id="q" placeholder="搜索名称 / 代码 / 主题" value="'+esc(Q)+'" oninput="Q=this.value;render()">'+
     '<div style="margin-top:8px">'+
@@ -453,7 +496,7 @@ function viewHold(){
     '<div style="margin-top:8px">'+cats.map(function(c){return '<span class="chip '+(FILTER===c?"on":"")+'" onclick="FILTER=\''+c+'\';render()">'+c+'</span>';}).join("")+
     al.map(function(a){return '<span class="chip '+(FILTER===a.k?"on":"")+'" onclick="FILTER=\''+a.k+'\';render()">'+esc(a.k)+' '+money(a.mv)+'</span>';}).join("")+'</div>';
   if(FILTER!=="全部"&&t.byAcc[FILTER]!=null)
-    h+='<div class="tiny muted" style="margin-top:6px">'+esc(FILTER)+'：'+t.byAccN[FILTER]+' 只 · 市值 ¥'+money(t.byAcc[FILTER])+' · 占组合 '+pct(t.byAcc[FILTER]/t.total,1)+' · 盈亏 <span class="'+cls(t.byAccPL[FILTER])+'">'+signed(t.byAccPL[FILTER]||0)+'</span></div>';
+    h+='<div class="tiny muted" style="margin-top:6px">'+esc(FILTER)+'：'+t.byAccN[FILTER]+' 只 · 市值 ¥'+money(t.byAcc[FILTER])+' · 占资产 '+pct(t.byAcc[FILTER]/t.total,1)+' · 盈亏 <span class="'+cls(t.byAccPL[FILTER])+'">'+signed(t.byAccPL[FILTER]||0)+'</span></div>';
   h+='</div>';
   var groups=GMODE==="ty"?tl:al;
   var rank={};
@@ -484,7 +527,7 @@ function viewHold(){
   });
   var lastG="";
   list.forEach(function(x){
-    var share=x._mv/t.total,r=x._ct>0?x._pl/x._ct:0;
+    var share=x._iv/base,r=x._ct>0?x._pl/x._ct:0;
     var g=gkey(x);
     if(!SORT30&&g!==lastG){
       lastG=g;var m=gsum[g]||{n:0,mv:0,pl:0};
@@ -493,8 +536,8 @@ function viewHold(){
     }
     h+='<div class="card" style="padding:12px 14px"><div class="spread" onclick="EXPAND[\''+x.id+'\']=!EXPAND[\''+x.id+'\'];render()">'+
       '<div><div class="nm">'+esc(x.n)+'<span class="code">'+esc(x.c)+'</span><span class="tag">'+esc(x.th)+'</span></div>'+
-      '<div class="tiny muted">'+esc(x.acc)+' · '+(x.p!=null?"现价 "+x.p:"净值未取")+(x.qty!=null?" × "+x.qty:"")+(x.navDate?" · 净值日 "+x.navDate.slice(5):"")+'</div></div>'+
-      '<div style="text-align:right"><div><b>¥'+money(x._mv)+'</b></div><div class="small '+cls(x._pl)+'">'+signed(x._pl)+' · '+pct(r,1)+'</div><div class="tiny muted">'+pct(share,1)+'</div></div></div>';
+      '<div class="tiny muted">'+esc(x.acc)+' · '+(x.p!=null?"现价 "+x.p:"净值未取")+(x.qty!=null?" × "+x.qty:"")+(x.navDate?" · 净值日 "+x.navDate.slice(5):"")+((x.rsv||0)>0?" · 备用金 ¥"+money(Math.min(x._mv,x.rsv)):"")+'</div></div>'+
+      '<div style="text-align:right"><div><b>¥'+money(x._mv)+'</b></div><div class="small '+cls(x._pl)+'">'+signed(x._pl)+' · '+pct(r,1)+'</div><div class="tiny muted">'+(x._iv>0?"占投资口径 "+pct(share,1):"生活备用金")+'</div></div></div>';
     var pf=x._p30,qu=quoteUrl(x);
     var p30txt=pf?(spct(pf.r,1)+(pf.gain!=null?" · 我的 "+signed(pf.gain):"")):"暂无历史数据";
     h+='<div class="p30"><div class="flex" style="gap:6px"><span class="lbl">近30天</span>'+
@@ -512,6 +555,9 @@ function viewHold(){
         '<div><label class="f">行情代码（留空=手动）</label><input value="'+esc(x.src||"")+'" placeholder="sh600036 / f" onchange="edit(\''+x.id+'\',\'src\',this.value)"></div></div>'+
         '<div class="flex" style="margin-top:10px"><button class="btn sm gray" onclick="del(\''+x.id+'\')">删除</button></div>'+
         '<div class="tiny muted" style="margin-top:6px">基金填 6 位代码后把行情代码填成 f，即可自动拉净值</div>'+
+        '<div class="grid2"><div><label class="f">划为生活备用金（元）</label><input type="number" step="1" value="'+(x.rsv||0)+'" onchange="edit(\''+x.id+'\',\'rsv\',this.value)"></div>'+
+        '<div><label class="f">累计投入（元，仅备注）</label><input type="number" step="1" value="'+(x.invested||x._ct)+'" onchange="edit(\''+x.id+'\',\'invested\',this.value)"></div></div>'+
+        (x.basis==="app"?'<div class="hintbar" style="margin-top:10px">成本口径：持仓成本 ¥'+money(x._ct)+'（App 剩余份额口径）；累计投入 ¥'+money(x.invested||0)+'，差额 ¥'+money((x.invested||0)-x._ct)+' 为历史已实现部分，不计入当前盈亏与止损判定。</div>':'')+
         perfBlock(x,pf,qu)+
         '</div>';
     }
@@ -521,13 +567,16 @@ function viewHold(){
   return h;
 }
 function viewSignal(){
-  var sg=signals();
+  var sg=signals(),t=calc(),base=denom(t),red=!!S.set.redline;
   var sellAmt=sg.filter(function(x){return x.ty==="sell";}).reduce(function(a,b){return a+b.amt;},0);
   var buyAmt=sg.filter(function(x){return x.ty==="buy";}).reduce(function(a,b){return a+b.amt;},0);
-  var h='<div class="card"><div class="spread"><b>信号清单</b><span class="tiny muted">共 '+sg.length+' 条 · 按类型分组</span></div>'+
-    '<div class="grid2" style="margin-top:10px"><div class="kpi"><div class="k">建议卖出合计</div><div class="v down">¥'+money(sellAmt)+'</div></div>'+
-    '<div class="kpi"><div class="k">建议买入合计</div><div class="v up">¥'+money(buyAmt)+'</div></div></div>'+
-    '<div class="tiny muted" style="margin-top:8px">规则来自你在「设置」里的止盈线、止损线、单仓上限与目标配置；无新增资金时，卖出金额就是买入资金来源。</div></div>';
+  var h='<div class="banner'+(red?' ok':'')+'"><b>'+(red?'红线期内 · 只记录，不动作':'常规模式')+'</b>：'+
+    (red?'止盈/止损等价格类提醒已关闭；下方均为结构类记录，留到季度校准再议，不是动作指令。':'价格类提醒已开启，请自行判断。')+
+    '<br>分母为投资口径 ¥'+money(base)+'（总资产 ¥'+money(t.total)+' − 已隔离备用金 ¥'+money(t.reserve)+'）</div>';
+  h+='<div class="card"><div class="spread"><b>信号清单</b><span class="tiny muted">共 '+sg.length+' 条 · 按类型分组</span></div>'+
+    '<div class="grid2" style="margin-top:10px"><div class="kpi"><div class="k">'+(red?'卖方向偏离金额':'建议卖出合计')+'</div><div class="v down">¥'+money(sellAmt)+'</div></div>'+
+    '<div class="kpi"><div class="k">'+(red?'买方向偏离金额':'建议买入合计')+'</div><div class="v up">¥'+money(buyAmt)+'</div></div></div>'+
+    '<div class="tiny muted" style="margin-top:8px">阈值来自「设置」；分母是投资口径，不含已隔离的生活备用金。金额仅表示结构偏离，不代表应买卖多少。</div></div>';
   var lastCat="";
   sg.forEach(function(x){
     var c=x.cat||"其他";
@@ -551,7 +600,12 @@ function viewSet(){
   var h='<div class="card"><b>目标配置</b>'+
    '<label class="f">权益类目标占比 '+(s.eq*100).toFixed(0)+'%</label><input type="range" min="20" max="80" value="'+(s.eq*100)+'" oninput="setv(\'eq\',this.value/100)">'+
    '<label class="f">可转债目标占比 '+(s.cb*100).toFixed(0)+'%</label><input type="range" min="0" max="20" value="'+(s.cb*100)+'" oninput="setv(\'cb\',this.value/100)">'+
-   '<div class="tiny muted">固收类自动补足剩余：'+pct(1-s.eq-s.cb,0)+'</div></div>';
+   '<div class="tiny muted">固收类自动补足剩余：'+pct(1-s.eq-s.cb,0)+' · 分母为投资口径，不含生活备用金</div></div>';
+  var tc=calc();
+  h+='<div class="card"><b>资金分桶与红线</b>'+
+   '<div class="tiny muted" style="margin-top:6px">总资产 ¥'+money(tc.total)+' − 已隔离 ¥'+money(tc.reserve)+' = 投资口径 ¥'+money(tc.inv)+'</div>'+
+   '<div class="flex" style="margin-top:10px"><input type="checkbox" id="rd" '+(s.redline?"checked":"")+' onchange="setv(\'redline\',this.checked?1:0)" style="width:auto"><label for="rd" class="small">红线期：关闭止盈/止损提醒，结构信号只记录</label></div>'+
+   '<div class="tiny muted" style="margin-top:8px">备用金金额在「持仓」页展开对应标的修改（银行卡活期、宁银理财）。红线复查日 2027-02-11。</div></div>';
   h+='<div class="card"><b>提醒阈值</b>'+
    '<div class="grid2"><div><label class="f">止盈线（%）</label><input type="number" value="'+(s.tp*100)+'" onchange="setv(\'tp\',this.value/100)"></div>'+
    '<div><label class="f">止损线（%）</label><input type="number" value="'+(s.sl*100)+'" onchange="setv(\'sl\',this.value/100)"></div></div>'+
@@ -566,8 +620,10 @@ function viewSet(){
    '· 行情来源：股票/ETF/转债取腾讯行情，场外基金取东方财富基金接口（净值每晚 20:00 后更新，QDII 慢一天），银行理财无公开接口需手动填。<br>'+
    '· 基金份额已按 10/19 净值从截图市值反推并固定，后续市值＝份额×最新净值。<br>'+
    '· 近30天数据：股票/ETF/转债取东方财富日K，场外基金取逐日净值，每天缓存一次；银行理财、投顾组合无公开历史净值，不参与计算。<br>'+
+   '· 盈利宝 6 只成本已统一为 App 剩余份额口径，累计投入金额单独保留在展开区；两者差额为历史已实现部分，不计入当前盈亏。<br>'+
+   '· 银行卡现金与宁银理财中划出的生活备用金（① 12 个月支出 + ② 缓冲）不计入投资统计，所有占比与阈值以投资口径为分母。<br>'+
    '· 「行情 ↗」跳转到东方财富/天天基金对应标的页面，点开即看实时行情。<br>'+
-   '· 提醒只是规则计算结果，不是投资建议，最终决策请自行判断。</div></div>';
+   '· 红线期内信号只作结构记录，不构成动作指令，更不是投资建议；最终决策请自行判断。</div></div>';
   return h;
 }
 function render(){
@@ -593,6 +649,8 @@ function edit(id,k,v){
   else if(k==="tg")x.tg=v;
   else if(k==="acc")x.acc=v;
   else if(k==="src")x.src=v;
+  else if(k==="rsv")x.rsv=Math.max(0,parseFloat(v)||0);
+  else if(k==="invested")x.invested=parseFloat(v)||0;
   save();calc();snap();save();render();
 }
 function del(id){if(!confirm("确定删除？"))return;S.holdings=S.holdings.filter(function(y){return y.id!==id;});save();render();}
@@ -608,9 +666,12 @@ function exp(){
 }
 function imp(){
   var t=prompt("粘贴导出的 JSON","");if(!t)return;
-  try{var o=JSON.parse(t);if(!o.holdings)throw 0;S=o;if(!S.hist)S.hist={};if(!S.snaps)S.snaps=[];save();render();alert("导入成功");}catch(e){alert("格式不对");}
+  try{var o=JSON.parse(t);if(!o.holdings)throw 0;S=o;
+    if(!S.hist)S.hist={};if(!S.snaps)S.snaps=[];if(!S.set)S.set={};
+    S.holdings.forEach(function(h,i){if(!h.id)h.id="h"+i;});
+    migrate4();save();render();alert("导入成功");}catch(e){alert("格式不对");}
 }
-function reset(){if(!confirm("恢复初始 27 只标的？当前修改会丢失"))return;S={v:1,dv:3,holdings:JSON.parse(JSON.stringify(SEED)),snaps:S.snaps,set:S.set,last:"",hist:S.hist||{},histDate:S.histDate||""};S.holdings.forEach(function(h,i){h.id="h"+i;});save();render();}
+function reset(){if(!confirm("恢复初始 28 只标的？当前修改会丢失"))return;S={v:1,dv:4,holdings:JSON.parse(JSON.stringify(SEED)),snaps:S.snaps,set:S.set,last:"",hist:S.hist||{},histDate:S.histDate||""};S.holdings.forEach(function(h,i){h.id="h"+i;});save();render();}
 
 /* ========== 行情 ========== */
 function script(url,timeout){
