@@ -80,6 +80,16 @@ label.f{display:block;font-size:12px;color:#5F6672;margin:10px 0 4px}
 svg.spark{width:100%;height:70px;display:block}
 .banner{background:#FFF7E6;border:1px solid #FAE1A8;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
 .ok{background:#E1F5EE;border-color:#9FE1CB}
+.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #C9D2DC;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;font-size:13px;color:#fff;-webkit-user-select:none;user-select:none}
+.chk.on{background:#0F6E56;border-color:#0F6E56}
+.planrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #F0F2F5}
+.planrow:last-child{border-bottom:0}
+.planrow.done .nm{color:#A0A6AE;text-decoration:line-through}
+.planbar{height:8px;border-radius:5px;background:#EEF0F3;overflow:hidden;margin-top:6px}
+.planbar i{display:block;height:100%;background:#0F6E56;border-radius:5px}
+.wk{background:#F7F9FC;border-radius:10px;padding:9px 11px;margin-top:8px;border-left:3px solid #185FA5}
+.wk .d{font-size:11px;color:#185FA5;font-weight:600}
+.wk .t{font-size:13px;margin-top:3px;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -101,6 +111,7 @@ svg.spark{width:100%;height:70px;display:block}
   <button data-t="overview" class="on"><span class="ic"></span>总览</button>
   <button data-t="hold"><span class="ic"></span>持仓</button>
   <button data-t="signal"><span class="ic"></span>信号</button>
+  <button data-t="plan"><span class="ic"></span>计划</button>
   <button data-t="set"><span class="ic"></span>设置</button>
 </nav>
 <div id="modalRoot"></div>
@@ -139,6 +150,46 @@ var SEED = [
  {n:"民生理财·竹周周盈7天持有期29号E",c:"待补",cat:"固收",ty:"银行理财",acc:"微众",th:"固收理财",mv:54054.20,ct:53720.41,src:"",tg:"保留"}
 ];
 var KEY="pfledger.v1";
+/* 2027 投资计划（2026-12-31 立即执行版 · 7类资产，不含宽基；红利=高股息个股+红利指数） */
+var PLAN={
+  baseDate:"2026-12-31", inv:335599,
+  target:[
+    {k:"现金(民生R2)",pct:16.1,amt:54054},
+    {k:"固定收益(宁银R3)",pct:15.4,amt:51791},
+    {k:"红利(高股息个股+红利指数)",pct:10.5,amt:35309},
+    {k:"科技指数(新建)",pct:8.0,amt:26848},
+    {k:"股票(其余个股+主动基金)",pct:39.9,amt:134037},
+    {k:"黄金(新建)",pct:5.0,amt:16780},
+    {k:"[存量]可转债",pct:5.0,amt:16780}
+  ],
+  sells:[
+    {id:"s1",b:1,n:"消费ETF汇添富",a:368,w:"碎仓"},
+    {id:"s2",b:1,n:"芯片ETF国泰",a:788,w:"碎仓·由科技指数ETF替代"},
+    {id:"s3",b:1,n:"工银金融地产混合A",a:904,w:"碎仓·与银行股重叠"},
+    {id:"s4",b:1,n:"交银中证海外互联网LOF A",a:778,w:"碎仓·深亏-60%·重叠"},
+    {id:"s5",b:1,n:"易方达蓝筹精选混合",a:1358,w:"碎仓·深亏-54%"},
+    {id:"s6",b:2,n:"创金合信消费主题股票A",a:4237,w:"深亏-37%·消费弱"},
+    {id:"s7",b:2,n:"金鹰医疗健康产业A",a:7065,w:"深亏-55%·同类靠后"},
+    {id:"s8",b:2,n:"创金合信新能源汽车股票A",a:9732,w:"深亏-51%·与工银新材料重叠"},
+    {id:"s9",b:3,n:"隆基绿能",a:3819,w:"深亏-79%·光伏周期"},
+    {id:"s10",b:3,n:"工银生态环境股票A",a:14924,w:"新能源去重·留工银新材料"},
+    {id:"s11",b:2,n:"国泰转债(减至5%)",a:10818,w:"降集中度"}
+  ],
+  buys:[
+    {id:"b1",n:"科技指数ETF",a:26848,w:"科创50(588080)/创业板(159915)·8%"},
+    {id:"b2",n:"黄金ETF",a:16780,w:"黄金ETF(518880)·5%"},
+    {id:"b3",n:"红利指数ETF",a:11162,w:"中证红利(515180)/红利低波(512890)·3.3%"}
+  ],
+  rules:[
+    "无新增资金，先卖后买，卖出=买入 ¥54,790",
+    "分3批、2–3周完成，卖出到账再买（场外T+1~T+3）",
+    "深亏标的别用「补仓摊薄」当止损，那是加注",
+    "红利总敞口约10.5%–13.6%（含宁银R3底层），别把红利指数买满",
+    "保险不占这33万，用新增收入另配保障型",
+    "触发失效条件后禁止重估、禁止改规则"
+  ],
+  quarterly:["三个数字要不要改(月支出/①12个月/②缓冲)","7类占比是否偏离目标超±5%","红利总敞口是否超过15%","国泰转债最后交易日/到期方案(2027-07-07到期)","14只主动基金经理是否变更","攒下的「想改规则」条目逐条决定"]
+};
 var S=null, TAB="overview", FILTER="全部", Q="", EXPAND={}, GMODE="ty", SORT30=false;
 var TYORDER=["股票","场内ETF","可转债","场外基金","投顾组合","银行理财","现金"];
 var TYNAME={"场内ETF":"ETF（场内）","场外基金":"基金（场外）","投顾组合":"基金（投顾）","银行理财":"银行理财","现金":"现金"};
@@ -163,6 +214,9 @@ function load(){
   if(S.set.redline==null)S.set.redline=1;
   if(!S.snaps)S.snaps=[];
   if(!S.hist)S.hist={};
+  if(!S.prog)S.prog={done:{},weeks:[],note:""};
+  if(!S.prog.done)S.prog.done={};
+  if(!S.prog.weeks)S.prog.weeks=[];
   S.holdings.forEach(function(h,i){if(!h.id)h.id="h"+i;});
   /* 数据版本迁移：真实平台名 + 补齐基金代码/份额/最新净值 */
   if(S.dv!==3){
@@ -605,7 +659,7 @@ function viewSet(){
   h+='<div class="card"><b>资金分桶与红线</b>'+
    '<div class="tiny muted" style="margin-top:6px">总资产 ¥'+money(tc.total)+' − 已隔离 ¥'+money(tc.reserve)+' = 投资口径 ¥'+money(tc.inv)+'</div>'+
    '<div class="flex" style="margin-top:10px"><input type="checkbox" id="rd" '+(s.redline?"checked":"")+' onchange="setv(\'redline\',this.checked?1:0)" style="width:auto"><label for="rd" class="small">红线期：关闭止盈/止损提醒，结构信号只记录</label></div>'+
-   '<div class="tiny muted" style="margin-top:8px">备用金金额在「持仓」页展开对应标的修改（银行卡活期、宁银理财）。红线复查日 2027-02-11。</div></div>';
+   '<div class="tiny muted" style="margin-top:8px">备用金金额在「持仓」页展开对应标的修改（银行卡活期、宁银理财）。红线已于 2026-12-31 解除，计划转入「计划」页立即执行；如需开启止盈/止损价格提醒，可关闭上方红线开关。</div></div>';
   h+='<div class="card"><b>提醒阈值</b>'+
    '<div class="grid2"><div><label class="f">止盈线（%）</label><input type="number" value="'+(s.tp*100)+'" onchange="setv(\'tp\',this.value/100)"></div>'+
    '<div><label class="f">止损线（%）</label><input type="number" value="'+(s.sl*100)+'" onchange="setv(\'sl\',this.value/100)"></div></div>'+
@@ -626,11 +680,107 @@ function viewSet(){
    '· 红线期内信号只作结构记录，不构成动作指令，更不是投资建议；最终决策请自行判断。</div></div>';
   return h;
 }
+function viewPlan(){
+  var done=S.prog.done||{},weeks=S.prog.weeks||[];
+  var sellDone=0,sellAmt=0,buyDone=0,buyAmt=0;
+  PLAN.sells.forEach(function(x){if(done[x.id]){sellDone++;sellAmt+=x.a;}});
+  PLAN.buys.forEach(function(x){if(done[x.id]){buyDone++;buyAmt+=x.a;}});
+  var sellPct=Math.round(sellDone/PLAN.sells.length*100),buyPct=Math.round(buyDone/PLAN.buys.length*100);
+  var totalPct=Math.round((sellDone+buyDone)/(PLAN.sells.length+PLAN.buys.length)*100);
+  var sellsTotal=PLAN.sells.reduce(function(a,b){return a+b.a;},0);
+  var buysTotal=PLAN.buys.reduce(function(a,b){return a+b.a;},0);
+  var h='<div class="banner ok"><b>2027 投资计划 · 立即执行版</b>：2026-12-31 起执行，7 类资产（不含宽基），红利=高股息个股+红利指数。无新增资金，先卖后买，卖出=买入 ¥'+money(buysTotal)+'。每周进来打卡一次进度即可。</div>';
+  h+='<div class="card"><div class="spread"><b>执行总进度</b><span class="small">'+totalPct+'%</span></div>'+
+    '<div class="planbar"><i style="width:'+totalPct+'%"></i></div>'+
+    '<div class="tiny muted" style="margin-top:8px">卖出 '+sellDone+'/'+PLAN.sells.length+' 笔（¥'+money(sellAmt)+' / ¥'+money(sellsTotal)+'） · 买入 '+buyDone+'/'+PLAN.buys.length+' 笔（¥'+money(buyAmt)+' / ¥'+money(buysTotal)+'）</div></div>';
+
+  h+='<div class="gbar"><div class="spread"><b>一、7 类目标配置</b><span class="tiny muted">分母 投资口径 ¥'+money(PLAN.inv)+'</span></div></div>';
+  h+='<div class="card">';
+  PLAN.target.forEach(function(t){
+    h+='<div class="spread" style="padding:7px 0;border-bottom:1px solid #F0F2F5"><span class="small">'+esc(t.k)+'</span>'+
+      '<span class="small"><b>'+t.pct.toFixed(1)+'%</b> <span class="tiny muted">¥'+money(t.amt)+'</span></span></div>';
+  });
+  h+='<div class="tiny muted" style="margin-top:8px">保险不占投资口径（用新增收入另配）；[存量]可转债是历史持仓，非新增配置；红利含在宁银R3底层，总敞口约10.5%–13.6%。</div></div>';
+
+  h+='<div class="gbar"><div class="spread"><b>二、卖出清单</b><span class="tiny muted">'+sellDone+'/'+PLAN.sells.length+' 已完成</span></div></div>';
+  h+='<div class="card">';
+  PLAN.sells.forEach(function(x){
+    var d=done[x.id];
+    h+='<div class="planrow'+(d?' done':'')+'"><span class="chk'+(d?' on':'')+'" onclick="togglePlan(\''+x.id+'\')">'+(d?'✓':'')+'</span>'+
+      '<div style="flex:1 1 auto;min-width:0"><div class="nm small">第'+x.b+'批 · '+esc(x.n)+'</div><div class="tiny muted">'+esc(x.w)+'</div>'+
+      (d?'<div class="tiny" style="color:#0F6E56">完成于 '+esc(d)+'</div>':'')+'</div>'+
+      '<b class="small">¥'+money(x.a)+'</b></div>';
+  });
+  h+='<div class="tiny muted" style="margin-top:8px">卖出合计 ¥'+money(sellsTotal)+'。深亏标的若不愿一次割，按批次分 3 次走；别补仓摊薄。</div></div>';
+
+  h+='<div class="gbar acc"><div class="spread"><b>三、买入清单（先卖后买）</b><span class="tiny muted">'+buyDone+'/'+PLAN.buys.length+' 已完成</span></div></div>';
+  h+='<div class="card">';
+  PLAN.buys.forEach(function(x){
+    var d=done[x.id];
+    h+='<div class="planrow'+(d?' done':'')+'"><span class="chk'+(d?' on':'')+'" onclick="togglePlan(\''+x.id+'\')">'+(d?'✓':'')+'</span>'+
+      '<div style="flex:1 1 auto;min-width:0"><div class="nm small">'+esc(x.n)+'</div><div class="tiny muted">'+esc(x.w)+'</div>'+
+      (d?'<div class="tiny" style="color:#0F6E56">完成于 '+esc(d)+'</div>':'')+'</div>'+
+      '<b class="small">¥'+money(x.a)+'</b></div>';
+  });
+  h+='<div class="tiny muted" style="margin-top:8px">买入合计 ¥'+money(buysTotal)+'，与卖出相等。工具仅示例，下单前自行核实费率与跟踪指数。</div></div>';
+
+  h+='<div class="gbar"><div class="spread"><b>四、每周进度反馈</b><span class="tiny muted">已记录 '+weeks.length+' 周</span></div></div>';
+  h+='<div class="card"><div class="tiny muted">每周进来点一次「记本周」，可写一句话记录执行情况、心态或卡点。日期和当时完成笔数会自动带上。</div>'+
+    '<button class="btn sm" style="margin-top:10px" onclick="addWeek()">+ 记本周进度</button>';
+  if(weeks.length){
+    weeks.slice().reverse().forEach(function(w){
+      h+='<div class="wk"><div class="d">'+esc(w.d)+' · 当时卖出 '+w.sd+'/'+PLAN.sells.length+'、买入 '+w.bd+'/'+PLAN.buys.length+'</div>'+
+        '<div class="t">'+esc(w.t||'（无文字）')+'</div>'+
+        '<div style="margin-top:6px"><button class="btn sm gray" onclick="delWeek(\''+esc(w.d)+'\')">删除</button></div></div>';
+    });
+  }
+  h+='</div>';
+
+  h+='<div class="gbar"><div class="spread"><b>五、执行纪律</b></div></div>';
+  h+='<div class="card">';
+  PLAN.rules.forEach(function(r){h+='<div class="tiny" style="padding:5px 0">· '+esc(r)+'</div>';});
+  h+='</div>';
+
+  h+='<div class="gbar"><div class="spread"><b>六、季度校准清单</b><span class="tiny muted">03-31 / 06-30 / 09-30 / 12-31</span></div></div>';
+  h+='<div class="card">';
+  PLAN.quarterly.forEach(function(r,i){h+='<div class="tiny" style="padding:5px 0">☐ '+esc(r)+'</div>';});
+  h+='</div>';
+
+  h+='<div class="banner"><b>说明</b>：进度数据只存在这台设备浏览器里，换手机请先到「设置」导出 JSON 再导入。本页为执行框架，不构成投资建议；下单前请自行核实行情、费率与公告。</div>';
+  return h;
+}
+function togglePlan(id){
+  var d=S.prog.done;
+  if(d[id]){delete d[id];}
+  else{
+    if(!confirm("标记「"+((PLAN.sells.concat(PLAN.buys)).filter(function(x){return x.id===id;})[0]||{n:id}).n+"」已完成？"))return;
+    d[id]=today();
+  }
+  save();render();
+}
+function addWeek(){
+  var d=today(),done=S.prog.done;
+  var sd=PLAN.sells.filter(function(x){return done[x.id];}).length;
+  var bd=PLAN.buys.filter(function(x){return done[x.id];}).length;
+  var t=prompt("本周进度 / 心态 / 卡点（可留空）：","");
+  if(t===null)return;
+  var ex=S.prog.weeks.filter(function(w){return w.d===d;})[0];
+  if(ex){ex.t=t;ex.sd=sd;ex.bd=bd;}
+  else S.prog.weeks.push({d:d,t:t,sd:sd,bd:bd});
+  save();render();
+}
+function delWeek(d){
+  if(!confirm("删除 "+d+" 的反馈？"))return;
+  S.prog.weeks=S.prog.weeks.filter(function(w){return w.d!==d;});
+  save();render();
+}
+
 function render(){
   var h="";
   if(TAB==="overview")h=viewOverview();
   else if(TAB==="hold")h=viewHold();
   else if(TAB==="signal")h=viewSignal();
+  else if(TAB==="plan")h=viewPlan();
   else h=viewSet();
   document.getElementById("app").innerHTML=h;
   renderHead();
@@ -668,10 +818,11 @@ function imp(){
   var t=prompt("粘贴导出的 JSON","");if(!t)return;
   try{var o=JSON.parse(t);if(!o.holdings)throw 0;S=o;
     if(!S.hist)S.hist={};if(!S.snaps)S.snaps=[];if(!S.set)S.set={};
+    if(!S.prog)S.prog={done:{},weeks:[],note:""};if(!S.prog.done)S.prog.done={};if(!S.prog.weeks)S.prog.weeks=[];
     S.holdings.forEach(function(h,i){if(!h.id)h.id="h"+i;});
     migrate4();save();render();alert("导入成功");}catch(e){alert("格式不对");}
 }
-function reset(){if(!confirm("恢复初始 28 只标的？当前修改会丢失"))return;S={v:1,dv:4,holdings:JSON.parse(JSON.stringify(SEED)),snaps:S.snaps,set:S.set,last:"",hist:S.hist||{},histDate:S.histDate||""};S.holdings.forEach(function(h,i){h.id="h"+i;});save();render();}
+function reset(){if(!confirm("恢复初始 28 只标的？当前修改会丢失"))return;S={v:1,dv:4,holdings:JSON.parse(JSON.stringify(SEED)),snaps:S.snaps,set:S.set,last:"",hist:S.hist||{},histDate:S.histDate||"",prog:S.prog||{done:{},weeks:[],note:""}};S.holdings.forEach(function(h,i){h.id="h"+i;});save();render();}
 
 /* ========== 行情 ========== */
 function script(url,timeout){
